@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.class
+.venv/
+venv/
+.env
+*.mp3
+*.wav
+!face_mood_player/assets/music/.gitkeep

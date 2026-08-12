@@ -1,0 +1,3 @@
+# Face-Controlled Mood Wheel & Music Player
+# Place optional custom MP3/WAV files here later if you extend music_engine.py
+# The default build plays procedural tones generated in code (no files required).
