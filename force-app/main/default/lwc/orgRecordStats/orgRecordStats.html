@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Org record summary" icon-name="standard:dashboard">
+        <div class="slds-p-around_medium">
+            <template if:true={error}>
+                <div class="slds-text-color_error">{error}</div>
+            </template>
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="stat-box">
+                        <p class="slds-text-title_caps">Total</p>
+                        <p class="slds-text-heading_large">{totalCount}</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="stat-box">
+                        <p class="slds-text-title_caps">Accounts</p>
+                        <p class="slds-text-heading_large">{accountCount}</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="stat-box">
+                        <p class="slds-text-title_caps">Contacts</p>
+                        <p class="slds-text-heading_large">{contactCount}</p>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="stat-box">
+                        <p class="slds-text-title_caps">Opportunities</p>
+                        <p class="slds-text-heading_large">{opportunityCount}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title="Contact records in the org" icon-name="standard:contact">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <lightning-input
+                type="search"
+                label="Search contacts"
+                value={searchKey}
+                onchange={handleSearch}
+            ></lightning-input>
+            <p class="slds-m-vertical_small slds-text-body_small">
+                Showing {recordCount} Contact record(s)
+            </p>
+            <template if:true={error}>
+                <div class="slds-text-color_error">{error}</div>
+            </template>
+            <lightning-datatable
+                key-field="Id"
+                data={filteredRecords}
+                columns={columns}
+                max-row-selection="1"
+                onrowselection={handleRowSelection}
+            ></lightning-datatable>
+            <template if:true={selectedRecord}>
+                <div class="slds-m-top_medium">
+                    <c-org-record-card
+                        title={selectedRecord.Name}
+                        subtitle={selectedSubtitle}
+                        icon-name="standard:contact"
+                        record-id={selectedRecord.Id}
+                    >
+                        <p>Email: {selectedRecord.Email}</p>
+                        <p>Phone: {selectedRecord.Phone}</p>
+                        <p>Account: {selectedRecord.accountName}</p>
+                    </c-org-record-card>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

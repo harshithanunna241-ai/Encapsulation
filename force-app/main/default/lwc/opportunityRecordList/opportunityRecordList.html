@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="Opportunity records in the org" icon-name="standard:opportunity">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <lightning-input
+                type="search"
+                label="Search opportunities"
+                value={searchKey}
+                onchange={handleSearch}
+            ></lightning-input>
+            <p class="slds-m-vertical_small slds-text-body_small">
+                Showing {recordCount} Opportunity record(s)
+            </p>
+            <template if:true={error}>
+                <div class="slds-text-color_error">{error}</div>
+            </template>
+            <lightning-datatable
+                key-field="Id"
+                data={filteredRecords}
+                columns={columns}
+                max-row-selection="1"
+                onrowselection={handleRowSelection}
+            ></lightning-datatable>
+            <template if:true={selectedRecord}>
+                <div class="slds-m-top_medium">
+                    <c-org-record-card
+                        title={selectedRecord.Name}
+                        subtitle={selectedSubtitle}
+                        icon-name="standard:opportunity"
+                        record-id={selectedRecord.Id}
+                    >
+                        <p>Stage: {selectedRecord.StageName}</p>
+                        <p>Amount: {selectedRecord.Amount}</p>
+                        <p>Close Date: {selectedRecord.CloseDate}</p>
+                        <p>Account: {selectedRecord.accountName}</p>
+                    </c-org-record-card>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

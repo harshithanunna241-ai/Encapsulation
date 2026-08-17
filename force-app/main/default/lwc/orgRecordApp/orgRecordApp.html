@@ -1,0 +1,27 @@
+<template>
+    <div class="slds-p-around_medium">
+        <lightning-card title="Collect org records" icon-name="standard:record_lookup">
+            <div class="slds-p-horizontal_medium slds-p-bottom_small">
+                <p class="slds-text-body_regular">
+                    This page loads Account, Contact, and Opportunity records that already exist in the org.
+                </p>
+            </div>
+        </lightning-card>
+
+        <div class="slds-m-top_medium">
+            <c-org-record-stats></c-org-record-stats>
+        </div>
+
+        <lightning-tabset class="slds-m-top_medium">
+            <lightning-tab label="Accounts" icon-name="standard:account">
+                <c-account-record-list></c-account-record-list>
+            </lightning-tab>
+            <lightning-tab label="Contacts" icon-name="standard:contact">
+                <c-contact-record-list></c-contact-record-list>
+            </lightning-tab>
+            <lightning-tab label="Opportunities" icon-name="standard:opportunity">
+                <c-opportunity-record-list></c-opportunity-record-list>
+            </lightning-tab>
+        </lightning-tabset>
+    </div>
+</template>

@@ -11,13 +11,27 @@ private class OrgRecordCollectorHandlerTest {
         );
         insert con;
 
+        Opportunity opp = new Opportunity(
+            Name = 'Test Opportunity',
+            StageName = 'Prospecting',
+            CloseDate = Date.today().addDays(30),
+            AccountId = acc.Id
+        );
+        insert opp;
+
         Test.startTest();
         List<Account> accounts = OrgRecordCollectorHandler.collectOrgRecords();
         List<Contact> contacts = OrgRecordCollectorHandler.collectOrgContacts();
+        List<Opportunity> opportunities = OrgRecordCollectorHandler.collectOrgOpportunities();
+        Map<String, Integer> counts = OrgRecordCollectorHandler.getOrgRecordCounts();
         Test.stopTest();
 
         System.assert(!accounts.isEmpty(), 'Expected Account records from the org.');
         System.assert(!contacts.isEmpty(), 'Expected Contact records from the org.');
+        System.assert(!opportunities.isEmpty(), 'Expected Opportunity records from the org.');
+        System.assert(counts.get('accounts') > 0, 'Expected Account count.');
+        System.assert(counts.get('contacts') > 0, 'Expected Contact count.');
+        System.assert(counts.get('opportunities') > 0, 'Expected Opportunity count.');
     }
 
     @IsTest
