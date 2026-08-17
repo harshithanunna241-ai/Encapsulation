@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title={title} icon-name={iconName}>
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template if:true={subtitle}>
+                <p class="slds-text-body_regular slds-m-bottom_small">{subtitle}</p>
+            </template>
+            <slot></slot>
+            <template if:true={recordUrl}>
+                <div class="slds-m-top_small">
+                    <a href={recordUrl} target="_blank">Open record</a>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
